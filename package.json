@@ -1,0 +1,13 @@
+{
+  "name": "women-safety-alert-system",
+  "version": "1.0.0",
+  "description": "One-click women safety SOS web app with Firebase and Netlify Function notification backend.",
+  "main": "app.js",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'Static site build complete'"
+  },
+  "dependencies": {
+    "twilio": "^5.3.0"
+  }
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Women Safety Alert System | One Click SOS App</title>
+  <meta name="description" content="Women Safety Alert System is a one-click SOS web application for female users. It captures live GPS location and sends emergency alerts to a security organization and parent contacts through backend SMS and WhatsApp API integration." />
+  <meta name="keywords" content="women safety system, SOS alert app, live location alert, women security app, emergency SMS, WhatsApp alert, female safety application" />
+  <meta name="author" content="Women Safety System" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#8a135d" />
+
+  <meta property="og:title" content="Women Safety Alert System" />
+  <meta property="og:description" content="One-click SOS system with live GPS location, security organization alert, parent contact alert and hidden admin dashboard." />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Women Safety Alert System",
+    "applicationCategory": "SafetyApplication",
+    "operatingSystem": "Web, Android, iOS",
+    "description": "A one-click SOS alert system for women that captures live GPS location and sends emergency alerts to security organization and parents.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <button class="logo-btn" type="button" data-page="homePage" aria-label="Women Safety System Home">Women Safety System</button>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-btn active" type="button" data-page="homePage">Home</button>
+      <button class="nav-btn" type="button" data-page="registerPage">Register</button>
+      <button class="nav-btn" id="loginNavBtn" type="button" data-page="loginPage">User Login</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="homePage" class="page active-page" aria-labelledby="homeTitle">
+      <div class="home-card">
+        <div>
+          <span class="badge">One Click Women Safety SOS</span>
+          <h1 id="homeTitle">Emergency Help Through One SOS Button</h1>
+          <p>
+            This website and mobile-friendly web application is designed for women safety. After registration, the female user can press one SOS button from her phone. The system captures live GPS location, saves the alert, and sends emergency details to the security organization and parent/emergency contacts when backend SMS/WhatsApp API is configured.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-btn" type="button" data-page="registerPage">Create Female Profile</button>
+            <button class="secondary-btn" type="button" data-page="loginPage">Login / Send SOS</button>
+          </div>
+        </div>
+
+        <div class="flow-box">
+          <div class="sos-mini">SOS</div>
+          <h2>Emergency Flow</h2>
+          <ol>
+            <li>User clicks SOS once.</li>
+            <li>GPS location is captured.</li>
+            <li>Alert is saved in Firebase.</li>
+            <li>Security and parents receive alert through backend SMS/WhatsApp API.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="purpose-grid">
+        <article class="purpose-card">
+          <h3>Female Profile</h3>
+          <p>Profile is created with name, phone, CNIC reference and parent/emergency contact numbers.</p>
+        </article>
+        <article class="purpose-card">
+          <h3>One SOS Button</h3>
+          <p>Only one emergency button is shown after login. Extra WhatsApp/SMS buttons are not shown to the user.</p>
+        </article>
+        <article class="purpose-card">
+          <h3>Hidden Admin Panel</h3>
+          <p>Admin panel is hidden from public navbar. Security organization can open it through hidden admin access.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="registerPage" class="page" aria-labelledby="registerTitle">
+      <div class="form-container">
+        <h1 id="registerTitle">Female User Registration</h1>
+        <p class="form-note">Create a safety profile. CNIC is stored as secure hash/reference for this MVP.</p>
+
+        <form id="registerForm">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="Enter full name" autocomplete="name" required />
+
+          <label for="regPhone">Phone Number</label>
+          <input type="tel" id="regPhone" placeholder="Example: 923001234567" autocomplete="tel" required />
+
+          <div class="otp-row">
+            <button type="button" id="sendOtpBtn" class="small-btn">Send Demo OTP</button>
+            <input type="text" id="otpInput" placeholder="Enter OTP" inputmode="numeric" />
+            <button type="button" id="verifyOtpBtn" class="small-btn">Verify OTP</button>
+          </div>
+          <p id="otpStatus" class="status-text" role="status"></p>
+
+          <label for="regCnic">CNIC Number</label>
+          <input type="text" id="regCnic" placeholder="Example: 35202-1234567-1" required />
+
+          <label for="regAddress">Address</label>
+          <textarea id="regAddress" placeholder="Enter address" required></textarea>
+
+          <label for="contact1Name">Parent / Emergency Contact Name</label>
+          <input type="text" id="contact1Name" placeholder="Father / Mother / Brother / Guardian" required />
+
+          <label for="contact1Phone">Parent / Emergency Contact Phone</label>
+          <input type="tel" id="contact1Phone" placeholder="Example: 923001234567" required />
+
+          <label for="contact2Name">Second Emergency Contact Name</label>
+          <input type="text" id="contact2Name" placeholder="Optional" />
+
+          <label for="contact2Phone">Second Emergency Contact Phone</label>
+          <input type="tel" id="contact2Phone" placeholder="Example: 923001234567" />
+
+          <button type="submit" class="primary-btn full-btn">Create Profile</button>
+          <p id="registerStatus" class="status-text" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="loginPage" class="page" aria-labelledby="loginTitle">
+      <div class="form-container">
+        <h1 id="loginTitle">User Login</h1>
+        <p class="form-note">Login once with registered phone number and CNIC. After login, the system remembers the user on the same browser.</p>
+
+        <form id="loginForm">
+          <label for="loginPhone">Phone Number</label>
+          <input type="tel" id="loginPhone" placeholder="Example: 923001234567" required />
+
+          <label for="loginCnic">CNIC Number</label>
+          <input type="text" id="loginCnic" placeholder="Example: 35202-1234567-1" required />
+
+          <button type="submit" class="primary-btn full-btn">Login</button>
+          <p id="loginStatus" class="status-text" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="userDashboardPage" class="page" aria-labelledby="dashboardTitle">
+      <div class="dashboard-header">
+        <div>
+          <h1 id="dashboardTitle">User Dashboard</h1>
+          <p id="userInfo"></p>
+        </div>
+        <button id="logoutUserBtn" class="secondary-btn" type="button">Logout</button>
+      </div>
+
+      <div class="sos-card">
+        <h2>Emergency SOS Button</h2>
+        <p>
+          Press this button only when immediate security help is required. The system will capture location, save emergency alert and call backend notification function. No extra WhatsApp/SMS buttons will appear below.
+        </p>
+        <button id="sosBtn" class="sos-btn" type="button">SEND SOS</button>
+        <p id="sosStatus" class="status-text" role="status"></p>
+        <div id="alertLinksBox" class="alert-note"></div>
+      </div>
+
+      <div class="table-card">
+        <h2>Your Alert History</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Location</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="userAlertHistory"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminLoginPage" class="page" aria-labelledby="adminLoginTitle">
+      <div class="form-container admin-box">
+        <h1 id="adminLoginTitle">Restricted Admin Login</h1>
+        <p class="form-note">This page is hidden from normal users. Open <strong>index.html#admin</strong> for admin access.</p>
+
+        <form id="adminLoginForm">
+          <label for="adminPassword">Admin Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter admin password" required />
+          <button type="submit" class="primary-btn full-btn">Login as Admin</button>
+          <p id="adminLoginStatus" class="status-text" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="adminDashboardPage" class="page" aria-labelledby="adminDashboardTitle">
+      <div class="dashboard-header">
+        <div>
+          <h1 id="adminDashboardTitle">Security Organization Dashboard</h1>
+          <p>View registered users and emergency SOS alerts.</p>
+        </div>
+        <button id="logoutAdminBtn" class="secondary-btn" type="button">Logout</button>
+      </div>
+
+      <div class="admin-stats">
+        <div><h3 id="totalUsers">0</h3><p>Registered Users</p></div>
+        <div><h3 id="totalAlerts">0</h3><p>Total Alerts</p></div>
+        <div><h3 id="pendingAlerts">0</h3><p>Pending Alerts</p></div>
+      </div>
+
+      <div class="table-card">
+        <h2>Emergency Alerts</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Phone</th>
+                <th>CNIC</th>
+                <th>Time</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Delivery</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+            <tbody id="adminAlertsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <h2>Registered Female Users</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>CNIC</th>
+                <th>Verification</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Women Safety Alert System | One Click SOS MVP</p>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
